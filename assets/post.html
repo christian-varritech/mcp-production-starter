@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varritech LinkedIn Post - MCP Production</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1200px;
+            height: 1200px;
+            background-color: #0a0020;
+            font-family: 'Chakra Petch', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Freeform gradient blobs (NOT linear/radial) */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background: #7c3aed;
+            top: -200px;
+            left: -200px;
+            animation: float1 20s ease-in-out infinite;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: #06b6d4;
+            bottom: -150px;
+            right: -150px;
+            animation: float2 18s ease-in-out infinite;
+        }
+
+        .blob-3 {
+            width: 400px;
+            height: 400px;
+            background: #10b981;
+            top: 50%;
+            left: 60%;
+            animation: float3 22s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 30px) scale(1.1); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-40px, -50px) scale(0.95); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -40px) scale(1.05); }
+        }
+
+        /* Scanlines overlay */
+        .scanlines {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1) 0px,
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Vignette overlay */
+        .vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                ellipse at center,
+                transparent 0%,
+                transparent 50%,
+                rgba(10, 0, 32, 0.8) 100%
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Bauhaus geometric shapes */
+        .bauhaus {
+            position: absolute;
+            opacity: 0.12;
+            z-index: 3;
+        }
+
+        .bauhaus-circle {
+            width: 200px;
+            height: 200px;
+            border: 3px solid #14b8a6;
+            border-radius: 50%;
+            top: 100px;
+            right: 100px;
+        }
+
+        .bauhaus-triangle {
+            width: 0;
+            height: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 140px solid #a855f7;
+            bottom: 150px;
+            left: 80px;
+        }
+
+        .bauhaus-rect {
+            width: 120px;
+            height: 180px;
+            border: 3px solid #f59e0b;
+            top: 400px;
+            right: 200px;
+            transform: rotate(15deg);
+        }
+
+        .bauhaus-line-1 {
+            width: 300px;
+            height: 4px;
+            background: #06b6d4;
+            top: 250px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-30deg);
+        }
+
+        .bauhaus-line-2 {
+            width: 4px;
+            height: 250px;
+            background: #7c3aed;
+            top: 600px;
+            left: 300px;
+            transform: rotate(45deg);
+        }
+
+        /* Main content container */
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 80px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Logo */
+        .logo-container {
+            position: absolute;
+            top: 60px;
+            right: 80px;
+            width: 120px;
+            height: 120px;
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            background-image: url('varritech-logo.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            filter: invert(1) brightness(2);
+        }
+
+        /* Hook with strikethrough */
+        .hook-container {
+            margin-top: 40px;
+        }
+
+        .hook-strikethrough {
+            font-size: 42px;
+            font-weight: 600;
+            color: #6b7280;
+            text-decoration: line-through;
+            text-decoration-color: #ef4444;
+            text-decoration-thickness: 3px;
+            margin-bottom: 16px;
+        }
+
+        .hook-pivot {
+            font-size: 56px;
+            font-weight: 700;
+            color: #84cc16; /* Chartreuse */
+            line-height: 1.1;
+        }
+
+        /* Stat pills */
+        .stats-container {
+            display: flex;
+            gap: 24px;
+            margin: 40px 0;
+        }
+
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            padding: 20px 32px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #22d3ee;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Glassmorphism diff card */
+        .diff-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 20px 0;
+        }
+
+        .diff-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #e5e7eb;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .diff-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .diff-row:last-child {
+            border-bottom: none;
+        }
+
+        .diff-before {
+            color: #ef4444;
+            font-size: 18px;
+        }
+
+        .diff-after {
+            color: #22c55e;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* CTA Button */
+        .cta-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #84cc16 0%, #65a30d 100%);
+            color: #0a0020;
+            font-size: 28px;
+            font-weight: 700;
+            padding: 24px 64px;
+            border-radius: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 40px rgba(132, 204, 22, 0.3);
+        }
+
+        /* Tagline */
+        .tagline {
+            text-align: center;
+            font-size: 18px;
+            color: #6b7280;
+            font-style: italic;
+            margin-top: 24px;
+            letter-spacing: 3px;
+        }
+
+        /* URL at bottom */
+        .repo-url {
+            position: absolute;
+            bottom: 40px;
+            left: 80px;
+            font-size: 20px;
+            color: #9ca3af;
+            font-family: 'Chakra Petch', monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- Gradient blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Scanlines + vignette -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- Bauhaus shapes -->
+    <div class="bauhaus bauhaus-circle"></div>
+    <div class="bauhaus bauhaus-triangle"></div>
+    <div class="bauhaus bauhaus-rect"></div>
+    <div class="bauhaus bauhaus-line-1"></div>
+    <div class="bauhaus bauhaus-line-2"></div>
+
+    <!-- Logo -->
+    <div class="logo-container">
+        <div class="logo"></div>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+        <div>
+            <!-- Hook: strikethrough + chartreuse pivot -->
+            <div class="hook-container">
+                <div class="hook-strikethrough">Duplicating tools across 7 agents</div>
+                <div class="hook-pivot">One MCP server.<br>Zero coordination tax.</div>
+            </div>
+
+            <!-- Stat pills -->
+            <div class="stats-container">
+                <div class="stat-pill">
+                    <span class="stat-number">4→1</span>
+                    <span class="stat-label">Files Changed</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-number">0ms</span>
+                    <span class="stat-label">Downtime</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-number">10x</span>
+                    <span class="stat-label">Faster Deploys</span>
+                </div>
+            </div>
+
+            <!-- Glassmorphism diff card -->
+            <div class="diff-card">
+                <div class="diff-title">Before → After</div>
+                <div class="diff-row">
+                    <span class="diff-before">✗ Tool in 4 places</span>
+                    <span class="diff-after">✓ Single source</span>
+                </div>
+                <div class="diff-row">
+                    <span class="diff-before">✗ 3-team coordination</span>
+                    <span class="diff-after">✓ ML team deploys</span>
+                </div>
+                <div class="diff-row">
+                    <span class="diff-before">✗ Approval in graph</span>
+                    <span class="diff-after">✓ Declarative config</span>
+                </div>
+                <div class="diff-row">
+                    <span class="diff-before">✗ Risky schema changes</span>
+                    <span class="diff-after">✓ Hot-reload safe</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-container">
+            <div class="cta-button">🍴 Fork the Repo</div>
+            <div class="tagline">Bold ideas wait for no one</div>
+        </div>
+    </div>
+
+    <!-- Repo URL -->
+    <div class="repo-url">github.com/christian-varritech/mcp-production-starter</div>
+</body>
+</html>
