@@ -1,0 +1,23 @@
+# Sensitive Tools Configuration
+# Edit this file to add/remove tools requiring human approval
+# No code deploy needed - gate reloads on startup
+
+sensitive_tools:
+  - write_to_db        # Database writes require approval
+  - send_notification  # External notifications require approval
+  - trigger_webhook    # Webhook triggers require approval
+
+# Approval delivery channel: slack, ui, or audit_queue
+approval_channel: slack
+
+# Slack channel for approval requests
+slack_channel: "#agent-approvals"
+
+# Timeout before auto-rejection (seconds)
+timeout_seconds: 300
+
+# Escalate to manager if timeout reached
+escalation_enabled: true
+
+# Escalation channel (manager notification)
+escalation_channel: "#agent-escalations"

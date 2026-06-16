@@ -1,0 +1,66 @@
+# MCP Deployment Configuration
+# Choose transport mode based on deployment environment
+
+# LOCAL DEVELOPMENT
+# Use stdio transport for:
+# - Single-machine development
+# - Local testing
+# - Same process tree (client + server on same host)
+local:
+  transport: stdio
+  log_level: DEBUG
+  hot_reload: true
+
+# PRODUCTION
+# Use HTTP transport for:
+# - Container deployment (Docker, Kubernetes)
+# - Horizontal scaling (multiple server instances)
+# - Serverless (Cloud Run, Lambda, Cloud Functions)
+# - Remote server (client and server on different hosts)
+production:
+  transport: streamable-http
+  host: 0.0.0.0
+  port: 8080
+  log_level: INFO
+
+  # Health check endpoint
+  health_check: /health
+
+  # CORS configuration (if accessing from browser)
+  cors_origins:
+    - https://your-domain.com
+
+  # Rate limiting (requests per minute)
+  rate_limit: 100
+
+# SERVERLESS DEPLOYMENT (Cloud Run example)
+serverless:
+  transport: streamable-http
+  host: 0.0.0.0
+  port: ${PORT:-8080}  # Cloud Run sets PORT env var
+  log_level: INFO
+
+  # Cloud Run specific:
+  # - Max instances: 100
+  # - Timeout: 60s
+  # - Memory: 512MB minimum
+  # - CPU: Always allocated (for stdio subprocess support)
+
+# DEPLOYMENT COMMANDS
+
+# Local development:
+#   python -m mcp_server.server
+
+# Production (HTTP):
+#   python -m mcp_server.server --transport http --port 8080
+
+# Docker:
+#   docker build -t mcp-server .
+#   docker run -p 8080:8080 mcp-server
+
+# Cloud Run:
+#   gcloud run deploy mcp-server \
+#     --source . \
+#     --platform managed \
+#     --region us-central1 \
+#     --allow-unauthenticated
